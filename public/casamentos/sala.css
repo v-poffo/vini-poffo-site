@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+@font-face{font-family:Woodland;src:url(../assets/fonts/PPWoodland-Bold.otf);font-weight:700;font-display:swap}
+@font-face{font-family:AOT;src:url(../assets/fonts/AOTSerialMono-Medium.ttf);font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#111a17;color:#f8f9de;font:500 14px Montserrat,Arial,sans-serif}
+button{background:none;color:inherit;border:none;padding:0;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e6bb74;outline-offset:3px}
+#entrada{min-height:100svh;display:grid;place-items:center;padding:30px}
+#foto{width:min(74vw,43svh,330px);padding:12px 12px 20px;background:white;color:#111a17;box-shadow:0 16px 44px #0006;transform:rotate(-4deg);transition:transform .45s}
+#foto:is(:hover,:focus-visible){transform:rotate(0) scale(1.035)}
+.arte{display:grid;place-items:center;background:var(--imagem,radial-gradient(ellipse at 22% 15%,#e8d5a6,transparent 47%),radial-gradient(ellipse at 82% 80%,#998060,transparent 53%),linear-gradient(140deg,#718878,#182c27 68%)) center/cover;color:#f8f9de;position:relative;isolation:isolate;overflow:hidden}
+.arte:before{content:attr(data-marca);font:bold clamp(32px,6vw,82px) Woodland,Georgia,serif;letter-spacing:-.06em;position:absolute;opacity:.83;z-index:-1}
+#retrato{aspect-ratio:2/3}
+#retrato:before{font-size:min(16vw,10svh,72px)}
+strong,h1,h2{font-family:Woodland,Georgia,serif}
+strong{display:block;font-size:clamp(19px,4svh,32px);margin:14px 0 6px}
+small,header button,output{font:12px AOT,monospace;letter-spacing:.06em}
+main{width:min(92%,1280px);margin:auto;padding-bottom:64px}
+header,#info,#barra{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:76px}header img{width:74px}
+#tela{aspect-ratio:16/9;max-height:70svh;width:100%;border-radius:16px}
+video{position:absolute;width:100%;height:100%;object-fit:contain;visibility:hidden}
+.activo video{visibility:visible;background:black}
+#iniciar,#barra{background:#111a1766;backdrop-filter:blur(20px);border:1px solid #ffffff42;color:white}
+#iniciar{width:clamp(58px,7vw,86px);aspect-ratio:1;border-radius:50%;position:relative}
+#iniciar:hover{background:#111a17aa}
+svg{width:23px;vertical-align:middle;fill:currentColor}
+#iniciar svg{width:38%}
+#barra{position:absolute;bottom:10px;width:min(96%,780px);padding:0 10px;border-radius:28px;gap:4px}
+#barra button{width:40px;height:44px}
+input{min-width:0;flex:1;accent-color:white;cursor:pointer}
+output{font-size:11px;letter-spacing:0}
+#info{margin:24px 0;flex-wrap:wrap}
+h1{margin:6px 0 0;font-size:clamp(32px,5vw,64px);line-height:1.1}
+small{text-transform:uppercase}
+#estrelas button{font-size:26px;width:36px;height:44px}
+h2{margin:36px 0 18px;border-top:1px solid #71887866;padding-top:25px;font-size:25px}
+#lista{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#lista button{text-align:left;font-weight:700}
+#lista span{aspect-ratio:16/9;border-radius:10px;margin-bottom:12px;transition:filter .25s}
+#lista span:before{font-size:28px}
+#lista button:hover span{filter:brightness(1.2)}
+#tela:fullscreen,#tela.cheia{border-radius:0;max-height:none;background:black;height:100dvh;width:100%}
+.cheia{position:fixed;inset:0;z-index:3}
+@media(max-width:680px){#lista{grid-template-columns:1fr}header{height:64px}#info{gap:4px;margin:18px 0}#tela{border-radius:9px}h2{margin-top:20px}output{font-size:10px}#barra button{width:32px}}
+@media(orientation:landscape) and (max-height:540px){#tela{max-height:82svh}header{height:48px}header img{width:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main{width:100%;max-width:none;position:relative;--m:clamp(20px,6vw,120px)}
+header{position:absolute;z-index:2;width:100%;padding:0 var(--m);color:white}
+header button{background:#111a1777;backdrop-filter:blur(14px);border-radius:30px;padding:12px}
+#tela{height:clamp(440px,72svh,950px);max-height:none;border-radius:0;aspect-ratio:auto;background-position:65% center}
+#tela:before{left:66%;top:28%;font-size:11vw}
+#tela:not(.activo):after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#111a17,transparent 65%,#111a1788),linear-gradient(90deg,#111a17e8,transparent 85%);z-index:-1}
+#painel{position:absolute;bottom:10%;left:var(--m);right:var(--m)}
+#info{display:block;margin:0 0 14px}
+h1{font-size:clamp(40px,6vw,104px);margin:10px 0}
+#estrelas button{text-align:left;width:32px;font-size:23px}
+#iniciar{width:auto;aspect-ratio:auto;border-radius:40px;background:white;color:#111a17;font-weight:700;padding:15px 26px;display:flex;gap:10px;align-items:center}
+#iniciar:hover{background:#f8f9de}
+#iniciar svg{width:19px}
+h2,p,#lista{margin:0;padding:0 var(--m)}
+h2{border:0;margin:22px 0 16px}
+#lista{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--m);padding-block:6px 20px}
+#lista button{flex:0 0 clamp(235px,27vw,480px);scroll-snap-align:start;align-self:flex-start}
+main:has(.activo) header{position:relative}
+#tela.activo{height:min(56.25vw,80svh);background:black}
+#tela.activo:fullscreen,#tela.activo.cheia{height:100dvh}
+@media(max-width:680px){#tela{height:70svh;min-height:400px}#tela.activo{min-height:0}#tela:before{font-size:20vw;left:38%;top:23%}#lista button{flex-basis:72vw}#painel{bottom:5%}}
+@media(orientation:landscape) and (max-height:540px){#tela{height:100svh;min-height:320px}#tela.activo{height:100svh;min-height:0}#painel{bottom:4%}h1{font-size:36px;margin:0}}
+
+#iniciar:disabled{cursor:default;background:#f8f9de24;color:#f8f9de}
