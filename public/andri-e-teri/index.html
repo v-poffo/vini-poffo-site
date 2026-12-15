@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Andri & Teri | Vini Poffo</title>
+<link rel="icon" href="/assets/logo/logo.svg">
+<link rel="stylesheet" href="/casamentos/sala.css">
+<body>
+<section id="entrada">
+<button id="foto" aria-label="Abrir coleção">
+<span id="retrato" class="arte"></span>
+<strong id="nomes"></strong><small id="data"></small>
+</button>
+</section>
+<main hidden>
+<header><button id="voltar">← Polaroide</button><img src="/assets/logo/logo.svg" alt="Vini Poffo"></header>
+<div id="tela" class="arte">
+<video playsinline preload="none" aria-label="Filme"></video>
+<div id="painel"><div id="info"><div><small id="legenda"></small><h1></h1></div><div id="estrelas" role="group" aria-label="Sua avaliação neste dispositivo"></div></div>
+<button id="iniciar" aria-label="Assistir"></button></div>
+<div id="barra" hidden>
+<button id="play" aria-label="Reproduzir"></button>
+<input id="tempo" type="range" min="0" max="1000" value="0" aria-label="Posição do vídeo">
+<output></output>
+<button id="som" aria-label="Silenciar"></button>
+<button id="ampliar" aria-label="Tela cheia"></button>
+</div>
+</div>
+<p role="status"></p>
+<h2>Mais deste casamento</h2>
+<div id="lista"></div>
+
+</main>
+<script src="/casamentos/andri-e-teri/filmes.js"></script>
+<script src="/casamentos/sala.js"></script>
+</body></html>
