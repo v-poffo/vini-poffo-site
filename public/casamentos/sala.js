@@ -55,6 +55,7 @@ function capa(){
 }
 function selecionar(i){
  atual=i
+ prepararQualidade()
  const f=album.filmes[i]
  v.pause()
  v.removeAttribute('src')
@@ -102,10 +103,52 @@ function mostrar(){
  clearTimeout(timer)
  tela.classList.remove('sumir')
  if(!v.paused && tela.classList.contains('activo'))timer=setTimeout(()=>{
-   if(!v.paused&&!barra.matches(':has(:focus-visible),:has(:active)'))tela.classList.add('sumir')
+   if(!v.paused&&document.activeElement!==qualidade&&!barra.matches(':has(:focus-visible),:has(:active)'))tela.classList.add('sumir')
  },2800)
 }
+const qualidade=document.createElement('select')
+qualidade.id='qualidade'
+qualidade.setAttribute('aria-label','Qualidade do vídeo')
+barra.insertBefore(qualidade,ampliar)
+let modo='auto', nivel='1080p', espera, origem
+function prepararQualidade(){
+ clearTimeout(espera)
+ origem=album.filmes[atual].url
+ qualidade.hidden=!origem.endsWith('/andri-teri-1080p.mp4')
+ nivel=modo==='auto'?(navigator.connection?.saveData?'720p':'1080p'):modo
+ atualizarMenu()
+}
+function atualizarMenu(){
+ qualidade.innerHTML='<option value="auto">Auto · '+nivel+'</option><option value="4K">4K</option><option value="1080p">1080p</option><option value="720p">720p</option>'
+ qualidade.value=modo
+}
+function fonte(){
+ if(qualidade.hidden||nivel==='1080p')return origem
+ return origem.replace('andri-teri-1080p.mp4',nivel==='4K'?'andri-teri-4k.mp4':'andri-tere.mp4')
+}
+function trocar(n,retomar=!v.paused){
+ clearTimeout(espera)
+ const ponto=v.currentTime
+ nivel=n
+ atualizarMenu()
+ if(v.src===fonte()&&!v.error)return
+ v.src=fonte()
+ v.preload='auto'
+ v.currentTime=ponto
+ if(retomar)tocar()
+ mostrar()
+}
+qualidade.onchange=()=>{
+ modo=qualidade.value
+ trocar(modo==='auto'?'1080p':modo)
+ tela.focus({preventScroll:true})
+}
+function podeReduzir(){
+ return !qualidade.hidden&&modo==='auto'&&nivel==='1080p'&&tela.classList.contains('activo')
+}
 function erro(){
+ if(podeReduzir()){trocar('720p',true);return}
+
  if(!v.hasAttribute('src'))return
  capa()
  msg.textContent='Não foi possível reproduzir este vídeo. Tente novamente.'
@@ -122,7 +165,7 @@ function assistir(){
  $('#painel').hidden=true
  barra.hidden=false
  tela.focus({preventScroll:true})
- if(!v.hasAttribute('src'))v.src=f.url
+ if(!v.hasAttribute('src'))v.src=fonte()
  atualizar()
  mostrar()
  tocar()
@@ -135,8 +178,15 @@ v.onclick=()=>{if(tela.classList.contains('sumir'))mostrar();else alternar()}
 tela.onpointermove=e=>{if(e.pointerType==='mouse')mostrar()}
 barra.onfocusin=barra.onpointerdown=barra.onpointerup=mostrar
 v.onerror=erro
-v.onwaiting=()=>tela.classList.add('espera')
-v.onplaying=()=>{tela.classList.add('rodando');tela.classList.remove('espera');mostrar()}
+v.onwaiting=()=>{
+ tela.classList.add('espera')
+ clearTimeout(espera)
+ if(podeReduzir())espera=setTimeout(()=>{
+  if(podeReduzir()&&!v.paused&&v.readyState<3)trocar('720p',true)
+ },3500)
+}
+v.oncanplay=()=>tela.classList.remove('espera')
+v.onplaying=()=>{clearTimeout(espera);tela.classList.add('rodando');tela.classList.remove('espera');mostrar()}
 v.onplay=v.onpause=()=>{
  $('#play').innerHTML=v.paused?tri:icon('M5 3H10V21H5Z M14 3H19V21H14Z')
  $('#play').setAttribute('aria-label',v.paused?'Reproduzir':'Pausar')
@@ -183,8 +233,8 @@ document.onkeydown=e=>{
  if(!tela.classList.contains('activo'))return
  mostrar()
  if(e.key==='Escape'&&!document.fullscreenElement)capa()
- if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();alternar()}
- if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key)&&Number.isFinite(v.duration)){
+ if(e.code==='Space'&&!['BUTTON','SELECT'].includes(e.target.tagName)){e.preventDefault();alternar()}
+ if(!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)&&Number.isFinite(v.duration)){
   e.preventDefault()
   v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(e.key==='ArrowRight'?10:-10)))
  }
