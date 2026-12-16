@@ -110,3 +110,5 @@ body #tela.activo{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;m
 main:has(#lista:empty) :is(h2,#lista){display:none}
 main:has(#lista:empty){padding-bottom:0}
 main:has(#lista:empty) #tela:not(.activo){height:100svh;background-position:73% 32%}
+
+@media (orientation:portrait){main:has(#lista:empty) #tela:not(.activo){background-position:87% 32%}}
