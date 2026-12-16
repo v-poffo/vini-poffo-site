@@ -7,7 +7,7 @@ body{margin:0;background:#111a17;color:#f8f9de;font:500 14px Montserrat,Arial,sa
 button{background:none;color:inherit;border:none;padding:0;font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid #e6bb74;outline-offset:3px}
 #entrada{min-height:100svh;display:grid;place-items:center;padding:30px}
-#foto{width:min(74vw,43svh,330px);padding:12px 12px 20px;background:white;color:#111a17;box-shadow:0 16px 44px #0006;transform:rotate(-4deg);transition:transform .45s}
+#foto{width:min(68vw,39.5svh,304px);padding:12px 12px 20px;background:white;color:#111a17;box-shadow:0 16px 44px #0006;transform:rotate(-4deg);transition:transform .45s}
 #foto:is(:hover,:focus-visible){transform:rotate(0) scale(1.035)}
 .arte{display:grid;place-items:center;background:var(--imagem,radial-gradient(ellipse at 22% 15%,#e8d5a6,transparent 47%),radial-gradient(ellipse at 82% 80%,#998060,transparent 53%),linear-gradient(140deg,#718878,#182c27 68%)) center/cover;color:#f8f9de;position:relative;isolation:isolate;overflow:hidden}
 .arte:before{content:attr(data-marca);font:bold clamp(32px,6vw,82px) Woodland,Georgia,serif;letter-spacing:-.06em;position:absolute;opacity:.83;z-index:-1}
