@@ -106,3 +106,7 @@ body #tela.activo{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;m
 #ampliar{grid-column:6}
 @media(max-width:530px){#barra #volume{display:none}#qualidade{font-size:11px;padding:8px}#barra button{width:38px}#barra{gap:0 2px}}
 @media(max-width:355px){#barra output{font-size:10px}#barra button{width:32px}#qualidade{padding:6px 3px}}
+
+main:has(#lista:empty) :is(h2,#lista){display:none}
+main:has(#lista:empty){padding-bottom:0}
+main:has(#lista:empty) #tela:not(.activo){height:100svh;background-position:73% 32%}
