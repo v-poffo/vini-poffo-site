@@ -51,6 +51,7 @@ function capa(){
  barra.hidden=true
  if(ativo) $("#iniciar").focus({preventScroll:true})
  $('#iniciar').disabled=!album.filmes[atual].url
+ $('#iniciar').removeAttribute('aria-label')
  $('#iniciar').innerHTML=$('#iniciar').disabled?'Em breve':tri+(v.currentTime&&!v.ended?'Continuar':'Assistir')
 }
 function selecionar(i){
@@ -111,6 +112,10 @@ qualidade.id='qualidade'
 qualidade.setAttribute('aria-label','Qualidade do vídeo')
 barra.insertBefore(qualidade,ampliar)
 let modo='auto', nivel='1080p', espera, origem
+try{
+ const escolha=localStorage.getItem('vp:qualidade:'+album.id)
+ if(['4K','1080p','720p'].includes(escolha))modo=escolha
+}catch{}
 function prepararQualidade(){
  clearTimeout(espera)
  origem=album.filmes[atual].url
@@ -119,7 +124,7 @@ function prepararQualidade(){
  atualizarMenu()
 }
 function atualizarMenu(){
- qualidade.innerHTML='<option value="auto">Auto · '+nivel+'</option><option value="4K">4K</option><option value="1080p">1080p</option><option value="720p">720p</option>'
+ qualidade.innerHTML='<option value="auto">Auto'+(modo==='auto'?' · '+nivel:'')+'</option><option value="4K">4K</option><option value="1080p">1080p</option><option value="720p">720p</option>'
  qualidade.value=modo
 }
 function fonte(){
@@ -140,6 +145,7 @@ function trocar(n,retomar=!v.paused){
 }
 qualidade.onchange=()=>{
  modo=qualidade.value
+ try{localStorage.setItem('vp:qualidade:'+album.id,modo)}catch{}
  trocar(modo==='auto'?'1080p':modo)
  tela.focus({preventScroll:true})
 }
@@ -176,6 +182,7 @@ function alternar(){if(v.paused)tocar();else v.pause()}
 $('#play').onclick=alternar
 v.onclick=()=>{if(tela.classList.contains('sumir'))mostrar();else alternar()}
 tela.onpointermove=e=>{if(e.pointerType==='mouse')mostrar()}
+qualidade.onblur=mostrar
 barra.onfocusin=barra.onpointerdown=barra.onpointerup=mostrar
 v.onerror=erro
 v.onwaiting=()=>{
