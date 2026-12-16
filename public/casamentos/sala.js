@@ -111,6 +111,11 @@ const qualidade=document.createElement('select')
 qualidade.id='qualidade'
 qualidade.setAttribute('aria-label','Qualidade do vídeo')
 barra.insertBefore(qualidade,ampliar)
+const baixar=document.createElement('a')
+baixar.id='baixar'
+baixar.download=''
+baixar.innerHTML=linha('M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3')
+barra.insertBefore(baixar,ampliar)
 let modo='auto', nivel='4K', espera, origem
 try{
  const escolha=localStorage.getItem('vp:qualidade:'+album.id)
@@ -126,6 +131,9 @@ function prepararQualidade(){
  clearTimeout(espera)
  origem=album.filmes[atual].url
  qualidade.hidden=!['/andri-teri-1080p.mp4','/friends-1080p.mp4'].some(fim=>origem.endsWith(fim))
+ baixar.href=fonte('4K')+'?download=1'
+ baixar.title=qualidade.hidden?'Baixar em Full HD':'Baixar em 4K'
+ baixar.setAttribute('aria-label',baixar.title)
  nivel=nivelInicial()
  atualizarMenu()
 }
@@ -133,13 +141,13 @@ function atualizarMenu(){
  qualidade.innerHTML='<option value="auto">Auto'+(modo==='auto'?' · '+nivel:'')+'</option><option value="4K">4K</option><option value="1080p">1080p</option><option value="720p">720p</option>'
  qualidade.value=modo
 }
-function fonte(){
+function fonte(resolucao=nivel){
  if(origem.endsWith('/friends-1080p.mp4')){
   const arquivos={'4K':'friends-4k.mp4','1080p':'friends-v2-1080p.mp4','720p':'friends-720p.mp4'}
-  return origem.replace('friends-1080p.mp4',arquivos[nivel])
+  return origem.replace('friends-1080p.mp4',arquivos[resolucao])
  }
- if(qualidade.hidden||nivel==='1080p')return origem
- return origem.replace('andri-teri-1080p.mp4',nivel==='4K'?'andri-teri-4k.mp4':'andri-tere.mp4')
+ if(qualidade.hidden||resolucao==='1080p')return origem
+ return origem.replace('andri-teri-1080p.mp4',resolucao==='4K'?'andri-teri-4k.mp4':'andri-tere.mp4')
 }
 function trocar(n,retomar=!v.paused){
  clearTimeout(espera)
@@ -250,7 +258,7 @@ document.onkeydown=e=>{
  if(!tela.classList.contains('activo'))return
  mostrar()
  if(e.key==='Escape'&&!document.fullscreenElement)capa()
- if(e.code==='Space'&&!['BUTTON','SELECT'].includes(e.target.tagName)){e.preventDefault();alternar()}
+ if(e.code==='Space'&&!['BUTTON','SELECT','A'].includes(e.target.tagName)){e.preventDefault();alternar()}
  if(!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)&&Number.isFinite(v.duration)){
   e.preventDefault()
   v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(e.key==='ArrowRight'?10:-10)))
