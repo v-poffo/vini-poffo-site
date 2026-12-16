@@ -131,7 +131,9 @@ function prepararQualidade(){
  clearTimeout(espera)
  origem=album.filmes[atual].url
  qualidade.hidden=!['/andri-teri-1080p.mp4','/friends-1080p.mp4'].some(fim=>origem.endsWith(fim))
- baixar.href=fonte('4K')+'?download=1'
+ const downloadURL=new URL(fonte('4K'),document.baseURI)
+ downloadURL.searchParams.set('download','1')
+ baixar.href=downloadURL.href
  baixar.title=qualidade.hidden?'Baixar em Full HD':'Baixar em 4K'
  baixar.setAttribute('aria-label',baixar.title)
  nivel=nivelInicial()
