@@ -125,7 +125,7 @@ function reduzir(){trocar(nivel==='4K'?'1080p':'720p',true)}
 function prepararQualidade(){
  clearTimeout(espera)
  origem=album.filmes[atual].url
- qualidade.hidden=!origem.endsWith('/andri-teri-1080p.mp4')
+ qualidade.hidden=!['/andri-teri-1080p.mp4','/friends-1080p.mp4'].some(fim=>origem.endsWith(fim))
  nivel=nivelInicial()
  atualizarMenu()
 }
@@ -134,6 +134,10 @@ function atualizarMenu(){
  qualidade.value=modo
 }
 function fonte(){
+ if(origem.endsWith('/friends-1080p.mp4')){
+  const arquivos={'4K':'friends-4k.mp4','1080p':'friends-v2-1080p.mp4','720p':'friends-720p.mp4'}
+  return origem.replace('friends-1080p.mp4',arquivos[nivel])
+ }
  if(qualidade.hidden||nivel==='1080p')return origem
  return origem.replace('andri-teri-1080p.mp4',nivel==='4K'?'andri-teri-4k.mp4':'andri-tere.mp4')
 }
