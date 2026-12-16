@@ -111,16 +111,22 @@ const qualidade=document.createElement('select')
 qualidade.id='qualidade'
 qualidade.setAttribute('aria-label','Qualidade do vídeo')
 barra.insertBefore(qualidade,ampliar)
-let modo='auto', nivel='1080p', espera, origem
+let modo='auto', nivel='4K', espera, origem
 try{
  const escolha=localStorage.getItem('vp:qualidade:'+album.id)
  if(['4K','1080p','720p'].includes(escolha))modo=escolha
 }catch{}
+function nivelInicial(){
+ if(qualidade.hidden)return '1080p'
+ if(modo!=='auto')return modo
+ return navigator.connection?.saveData?'720p':'4K'
+}
+function reduzir(){trocar(nivel==='4K'?'1080p':'720p',true)}
 function prepararQualidade(){
  clearTimeout(espera)
  origem=album.filmes[atual].url
  qualidade.hidden=!origem.endsWith('/andri-teri-1080p.mp4')
- nivel=modo==='auto'?(navigator.connection?.saveData?'720p':'1080p'):modo
+ nivel=nivelInicial()
  atualizarMenu()
 }
 function atualizarMenu(){
@@ -146,14 +152,14 @@ function trocar(n,retomar=!v.paused){
 qualidade.onchange=()=>{
  modo=qualidade.value
  try{localStorage.setItem('vp:qualidade:'+album.id,modo)}catch{}
- trocar(modo==='auto'?'1080p':modo)
+ trocar(nivelInicial())
  tela.focus({preventScroll:true})
 }
 function podeReduzir(){
- return !qualidade.hidden&&modo==='auto'&&nivel==='1080p'&&tela.classList.contains('activo')
+ return !qualidade.hidden&&modo==='auto'&&nivel!=='720p'&&tela.classList.contains('activo')
 }
 function erro(){
- if(podeReduzir()){trocar('720p',true);return}
+ if(podeReduzir()){reduzir();return}
 
  if(!v.hasAttribute('src'))return
  capa()
@@ -189,7 +195,7 @@ v.onwaiting=()=>{
  tela.classList.add('espera')
  clearTimeout(espera)
  if(podeReduzir())espera=setTimeout(()=>{
-  if(podeReduzir()&&!v.paused&&v.readyState<3)trocar('720p',true)
+  if(podeReduzir()&&!v.paused&&v.readyState<3)reduzir()
  },3500)
 }
 v.oncanplay=()=>tela.classList.remove('espera')
